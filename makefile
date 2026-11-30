@@ -4,15 +4,24 @@ FLAGS = -Wall -Wextra -pedantic -fPIC
 OBJECTS = mem linked_list tree_set tree_map string
 OBJECTFILES = obj/mem.o obj/linked_list.o obj/tree_set.o obj/tree_map.o obj/string.o
 
-shared_lib: $(OBJECTS)
-	sudo gcc -shared $(OBJECTFILES) -o /usr/lib/libgcl.so $(FLAGS)
+export_all_libs: shared_lib static_lib
+	@echo "\nCompilation finished! Copying headers and library files to /usr/include and /usr/lib"
+	sudo cp include/* /usr/include
+	sudo cp lib/libgcl.so /usr/lib/libgcl.so
+	sudo cp lib/libgcl.a  /usr/lib/libgcl.a
+	@echo "\nInstallation finished!\n"
 
-static_lib: $(OBJECTS)
+shared_lib: compile_all
+	@echo "Compiling shared object file"
+	gcc -shared $(OBJECTFILES) -o lib/libgcl.so $(FLAGS)
+
+static_lib: compile_all
+	@echo "Compiling static lib"
 	ar rcs lib/libgcl.a $(OBJECTFILES)
-	cp lib/libgcl.a /usr/lib/libgcl.a
+	
 
-all: $(OBJECTS)
-	echo "Compiled all object-files successfully"
+compile_all: $(OBJECTS)
+	@echo "Compiled all object-files successfully\n"
 
 linked_list:
 	gcc -c src/linked_list.c -I $(INCLUDES) -o obj/linked_list.o $(FLAGS)
