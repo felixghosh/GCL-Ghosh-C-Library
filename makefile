@@ -5,10 +5,11 @@ OBJECTS = mem linked_list tree_set tree_map string
 OBJECTFILES = obj/mem.o obj/linked_list.o obj/tree_set.o obj/tree_map.o obj/string.o
 
 shared_lib: $(OBJECTS)
-	gcc -shared $(OBJECTFILES) -o /usr/lib/libgcl.so $(FLAGS)
+	sudo gcc -shared $(OBJECTFILES) -o /usr/lib/libgcl.so $(FLAGS)
 
 static_lib: $(OBJECTS)
 	ar rcs lib/libgcl.a $(OBJECTFILES)
+	cp lib/libgcl.a /usr/lib/libgcl.a
 
 all: $(OBJECTS)
 	echo "Compiled all object-files successfully"
