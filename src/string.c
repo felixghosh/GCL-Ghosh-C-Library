@@ -38,7 +38,7 @@ char *str_caps(char *s) {
         if(state == 0){
             if(isalpha(*s)){
                 state = 1;
-                *s = toupper(*s);
+                *s = (char)toupper(*s);
             }
         } else {
             if(!isalpha(*s))
@@ -55,7 +55,7 @@ char *str_rev(char *s) {
     char *buf = checked_calloc(len, sizeof (char) + 1);
     int j = 0;
 
-    for(int i = len; i > 0; i--)
+    for(size_t i = len; i > 0; i--)
         buf[j++] = s[i-1];
     
     return buf;

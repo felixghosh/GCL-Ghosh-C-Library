@@ -1,6 +1,6 @@
 INCLUDES = include
 FILES = src/mem.c
-FLAGS = -Wall -Wextra -pedantic -fPIC
+FLAGS = -Wall -Wextra -pedantic -fPIC -fanalyzer -Wshadow -Wconversion -Wdouble-promotion -Wundef -fsanitize=address,undefined
 OBJECTS = mem linked_list tree_set tree_map string
 OBJECTFILES = obj/mem.o obj/linked_list.o obj/tree_set.o obj/tree_map.o obj/string.o
 
