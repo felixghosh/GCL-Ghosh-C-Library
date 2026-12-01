@@ -4,11 +4,13 @@
 #include "gcl_treemap.h"
 
 static int default_cmp(void* d1, void* d2){
-    if(d1 < d2)
+    char D1 = *((char *)d1);
+    char D2 = *((char *)d2);
+    if(D1 < D2)
         return -1;
-    else if(d1 == d2)
+    else if(D1 == D2)
         return 0;
-    else if(d1 > d2)
+    else if(D1 > D2)
         return 1; 
     else{
         printf("ERROR IN CMP FUNCTION!\n");
