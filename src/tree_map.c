@@ -121,12 +121,12 @@ bool contains_tree_map(tree_map_t* map, void* key){
         if(map->left == NULL)
             return false;
         else
-            contains_tree_map(map->left, key);
+            return contains_tree_map(map->left, key);
     } else if(comp > 0){
         if(map->right == NULL)
             return false;
         else
-            contains_tree_map(map->right, key);
+            return contains_tree_map(map->right, key);
     } else {
         //key found
         return true;
@@ -177,12 +177,12 @@ void* get_tree_map(tree_map_t* map, void* key){
         if(map->left == NULL)
             return NULL;
         else
-            get_tree_map(map->left, key);
+            return get_tree_map(map->left, key);
     } else if(comp > 0){
         if(map->right == NULL)
             return NULL;
         else
-            get_tree_map(map->right, key);
+            return get_tree_map(map->right, key);
     } else {
         //key found
         return map->entry.value;
