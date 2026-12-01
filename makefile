@@ -1,8 +1,14 @@
 INCLUDES = include
 FILES = src/mem.c
-FLAGS = -Wall -Wextra -pedantic -fPIC -fanalyzer -Wshadow -Wconversion -Wdouble-promotion -Wundef -fsanitize=address,undefined
+FLAGS = -Wall -Wextra -pedantic -fPIC $(DEBUG_FLAGS) $(OPTIMIZATION_FLAGS)
+DEBUG_FLAGS = -g -DGCL_DEBUG -fanalyzer -Wshadow -Wconversion -Wdouble-promotion -Wundef -fsanitize=address,undefined
+OPTIMIZATION_FLAGS = 
 OBJECTS = mem linked_list tree_set tree_map string
 OBJECTFILES = obj/mem.o obj/linked_list.o obj/tree_set.o obj/tree_map.o obj/string.o
+
+
+release export_all_libs shared_lib static_lib: DEBUG_FLAGS = 
+release export_all_libs shared_lib static_lib: OPTIMIZATION_FLAGS = -O3
 
 export_all_libs: shared_lib static_lib
 	@echo "\nCompilation finished! Copying headers and library files to /usr/include and /usr/lib"
@@ -11,11 +17,11 @@ export_all_libs: shared_lib static_lib
 	sudo cp lib/libgcl.a  /usr/lib/libgcl.a
 	@echo "\nInstallation finished!\n"
 
-shared_lib: compile_all
+shared_lib: release
 	@echo "Compiling shared object file"
 	gcc -shared $(OBJECTFILES) -o lib/libgcl.so $(FLAGS)
 
-static_lib: compile_all
+static_lib: release
 	@echo "Compiling static lib"
 	ar rcs lib/libgcl.a $(OBJECTFILES)
 
@@ -23,7 +29,10 @@ docs: compile_all
 	doxygen doxyfile
 	xdg-open docs/html/index.html
 
-compile_all: $(OBJECTS)
+release: $(OBJECTS)
+	@echo "Compiled all object-files successfully\n"
+
+debug: $(OBJECTS)
 	@echo "Compiled all object-files successfully\n"
 
 linked_list:
