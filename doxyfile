@@ -9,11 +9,12 @@ PROJECT_BRIEF          = "A C library of useful data structures for use in other
 
 OUTPUT_DIRECTORY       = docs
 
-INPUT                  = include
+INPUT                  = include README.md
 RECURSIVE              = YES
 
 OPTIMIZE_OUTPUT_FOR_C  = YES
 MARKDOWN_SUPPORT       = YES
+USE_MDFILE_AS_MAINPAGE = README.md
 
 EXTRACT_ALL            = YES
 WARN_IF_UNDOCUMENTED   = YES
