@@ -118,12 +118,12 @@ bool contains_tree_set(tree_set_t* set, void* data){
         if(set->left == NULL)
             return false;
         else
-            contains_tree_set(set->left, data);
+            return contains_tree_set(set->left, data);
     } else if(comp > 0){
         if(set->right == NULL)
             return false;
         else
-            contains_tree_set(set->right, data);
+            return contains_tree_set(set->right, data);
     } else {
         //value found
         return true;
