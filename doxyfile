@@ -1,0 +1,30 @@
+#---------------------------------------------------------------------------
+# Project related configuration options
+#---------------------------------------------------------------------------
+
+
+PROJECT_NAME           = "Ghosh C Library"
+PROJECT_NUMBER         = "0.1"
+PROJECT_BRIEF          = "A C library of useful data structures for use in other C programs"
+
+OUTPUT_DIRECTORY       = docs
+
+INPUT                  = include
+RECURSIVE              = YES
+
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MARKDOWN_SUPPORT       = YES
+
+EXTRACT_ALL            = YES
+WARN_IF_UNDOCUMENTED   = YES
+
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+GENERATE_MAN           = NO
+MAN_LINKS              = YES
+
+GENERATE_LATEX         = NO
+GENERATE_DOCSET        = NO
+
+INCLUDE_GRAPH          = NO
+INCLUDED_BY_GRAPH      = NO

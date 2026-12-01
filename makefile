@@ -18,7 +18,10 @@ shared_lib: compile_all
 static_lib: compile_all
 	@echo "Compiling static lib"
 	ar rcs lib/libgcl.a $(OBJECTFILES)
-	
+
+docs: compile_all
+	doxygen doxyfile
+	xdg-open docs/html/index.html
 
 compile_all: $(OBJECTS)
 	@echo "Compiled all object-files successfully\n"

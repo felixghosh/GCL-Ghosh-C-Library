@@ -3,6 +3,18 @@
 #include <assert.h>
 #include "gcl_treemap.h"
 
+typedef struct entry {
+    void* key;
+    void* value;
+} entry_t;
+
+struct tree_map {
+    tree_map_t* left;
+    tree_map_t* right;
+    entry_t entry;
+    int (*cmp)(void*, void*);
+};
+
 static int default_cmp(void* d1, void* d2){
     char D1 = *((char *)d1);
     char D2 = *((char *)d2);
@@ -59,8 +71,8 @@ void insert_tree_map(tree_map_t* map, void* key, void* value){
             else
                 insert_tree_map(map->right, key, value);
         } else {
-            //value equal => value already in tree
-            return;
+            //Keys equal => Key already in tree
+            map->entry.value = value;
         }
     }
 }
@@ -170,7 +182,7 @@ void print_tree_map(tree_map_t* map, const char* format){
 
 void* get_tree_map(tree_map_t* map, void* key){
     if(map->entry.key == NULL)
-        return false;
+        return NULL;
     
     int comp = map->cmp(key, map->entry.key);
     if(comp < 0){
