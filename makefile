@@ -21,11 +21,11 @@ shared_lib: release
 	@echo "Compiling shared object file"
 	gcc -shared $(OBJECTFILES) -o lib/libgcl.so $(FLAGS)
 
-static_lib: release
+static_lib: debug
 	@echo "Compiling static lib"
 	ar rcs lib/libgcl.a $(OBJECTFILES)
 
-docs: compile_all
+docs: release
 	doxygen doxyfile
 	xdg-open docs/html/index.html
 
