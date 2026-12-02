@@ -19,10 +19,10 @@ memory allocation functions, so the /tiny) overhead dissapears.
     #define checked_calloc(nmemb, size) (internal_checked_calloc ((nmemb), (size), __LINE__, __FILE__))
     #define checked_free(ptr)           (internal_checked_free   ((void**)(&ptr), __LINE__, __FILE__))
 #else
-    #define checked_malloc(size)        (malloc                  ((size)))
+    #define checked_malloc(size)        (malloc                  (size))
     #define checked_realloc(ptr, size)  (realloc                 ((ptr), (size)))
     #define checked_calloc(nmemb, size) (calloc                  ((nmemb), (size)))
-    #define checked_free(ptr)           (free                    ((void**)(&ptr)))
+    #define checked_free(ptr)           (free                    (ptr))
 #endif
 
 
