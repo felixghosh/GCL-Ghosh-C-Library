@@ -93,7 +93,7 @@ void remove_tree_map(tree_map_t* map, void* key){
     int comp = map->cmp(key, map->entry.key);
     if(comp < 0){
         if(map->left != NULL){
-            if(map->left->entry.key == key){
+            if(map->cmp(map->left->entry.key, key) == 0){
                 //remove
                 tree_map_t* node = map->left;
                 map->left = NULL;
@@ -107,7 +107,7 @@ void remove_tree_map(tree_map_t* map, void* key){
         }
     } else if(comp > 0){
         if(map->right != NULL){
-            if(map->right->entry.key == key){
+            if(map->cmp(map->right->entry.key, key) == 0){
                 //remove
                 tree_map_t* node = map->right;
                 map->right = NULL;
@@ -123,7 +123,9 @@ void remove_tree_map(tree_map_t* map, void* key){
         tree_map_t* new_root = new_tree_map(NULL, NULL, map->cmp);
         re_add_rec(map->left, new_root);
         re_add_rec(map->right, new_root);
+        tree_map_t* old_root = map;
         *map = *new_root;
+        free_tree_map(old_root);
     }
 }
 
