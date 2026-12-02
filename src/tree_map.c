@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <assert.h>
+#include "gcl_mem.h"
 #include "gcl_treemap.h"
 
 typedef struct entry {
@@ -31,7 +32,7 @@ static int default_cmp(void* d1, void* d2){
 }
 
 tree_map_t* new_tree_map(void* key, void* value, int (*cmp)(void*, void*)){
-    tree_map_t* map = malloc(sizeof(tree_map_t));
+    tree_map_t* map = checked_malloc(sizeof(tree_map_t));
     map->left = NULL;
     map->right = NULL;
     map->entry.key = key;
@@ -49,7 +50,7 @@ void free_tree_map(tree_map_t* map){
         free_tree_map(map->left);
     if(map->right != NULL)
         free_tree_map(map->right);
-    free(map);
+    checked_free(map);
 }
 
 void insert_tree_map(tree_map_t* map, void* key, void* value){
@@ -98,6 +99,7 @@ void remove_tree_map(tree_map_t* map, void* key){
                 map->left = NULL;
                 re_add_rec(node->left, map);
                 re_add_rec(node->right, map);
+                free_tree_map(node);
             } else {
                 remove_tree_map(map->left, key);
             }
@@ -111,6 +113,7 @@ void remove_tree_map(tree_map_t* map, void* key){
                 map->right = NULL;
                 re_add_rec(node->left, map);
                 re_add_rec(node->right, map);
+                free_tree_map(node);
             } else {
                 remove_tree_map(map->right, key);
             }
