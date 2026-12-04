@@ -74,7 +74,7 @@ char *str_right(const char *s, size_t len) {
 
     size_t s_len = strlen(s);
     if(s_len <= len)
-        strncpy(buf, s, s_len);
+        snprintf(buf, s_len+1, "%s", s);
     else
         for(size_t i = 0; i < len; i++)
             buf[i] = s[s_len-len+i];
@@ -98,9 +98,9 @@ char *str_insert(const char *src, const char *ins, size_t offset) {
         offset = src_len;
 
     char *buf = checked_calloc(src_len + ins_len + 1, sizeof (char));
-    strncpy(buf, src, offset);
-    strncat(buf, ins, ins_len);
-    strncat(buf, src+offset, src_len-offset);
+    memcpy(buf, src, offset);
+    memcpy(buf+offset, ins, ins_len);
+    memcpy(buf+offset+ins_len, src+offset, src_len-offset);
 
     return buf;
 }
@@ -112,8 +112,8 @@ int str_split(char *src, char **s1, char **s2, size_t offset) {
         return -1;
     *s1 = checked_calloc(offset + 1, sizeof (char));
     *s2 = checked_calloc(len - offset + 1, sizeof (char));
-    strncpy(*s1, src, offset);
-    strncpy(*s2, src+offset, len-offset);
+    memcpy(*s1, src, offset);
+    memcpy(*s2, src+offset, len-offset);
 
     return 0;
 }
@@ -164,7 +164,7 @@ char *str_normalize_whitespace(const char *s) {
     size_t s_len = strlen(s);
 
     char *s_copy = checked_calloc(s_len+1, sizeof (char));
-    strncpy(s_copy, s, s_len);
+    memcpy(s_copy, s, s_len);
 
     char *trimmed_s = checked_calloc(s_len+1, sizeof (char));
 
