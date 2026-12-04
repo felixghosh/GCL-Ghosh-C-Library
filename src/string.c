@@ -136,3 +136,55 @@ int str_wordcount(const char *s) {
 
     return count;
 }
+
+char *str_trim_initial_whitespace(const char *s) {
+    unsigned int initial_whitespace = 0;
+    size_t s_len = strlen(s);
+    for(unsigned int i = 0; i < s_len; i++){
+        char c = s[i];
+        if(!(c == ' ' || c == '\t' || c == '\n'))
+            break;
+        else 
+            initial_whitespace++;
+    }
+    size_t trimmed_line_len = s_len - initial_whitespace;
+    return str_right((char*)s, trimmed_line_len);
+}
+
+char *str_trim_trailing_whitespace(const char *s) {
+    char *rev_s = str_rev(s);
+    char *trimmed_rev_s = str_trim_initial_whitespace(rev_s);
+    char *trimmed_s = str_rev(trimmed_rev_s);
+    checked_free(rev_s);
+    checked_free(trimmed_rev_s);
+    return trimmed_s;
+}
+
+char *str_normalize_whitespace(const char *s) {
+    size_t s_len = strlen(s);
+
+    char *s_copy = checked_calloc(s_len+1, sizeof (char));
+    strncpy(s_copy, s, s_len);
+
+    char *trimmed_s = checked_calloc(s_len+1, sizeof (char));
+
+    char last_char_was_space = 0;
+    char current_char_is_space = 0;
+    unsigned int line_pos = 0;
+    for(size_t j = 0; j < s_len; j++) {
+        //replace tabs with spaces for uniformity
+        if(s_copy[j] == '\t')
+            s_copy[j] = ' ';
+
+        last_char_was_space = current_char_is_space;
+        current_char_is_space = (s_copy[j] == ' ');
+
+        if(!(last_char_was_space && current_char_is_space)) {
+            //Only discard lines when we have multiple spaces in a row
+            trimmed_s[line_pos] = s_copy[j];
+            line_pos++;
+        }
+    }
+    free(s_copy);
+    return trimmed_s;
+}
