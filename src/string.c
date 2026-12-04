@@ -50,7 +50,7 @@ char *str_caps(char *s) {
     return buf;
 }
 
-char *str_rev(char *s) {
+char *str_rev(const char *s) {
     size_t len = strlen(s);
     char *buf = checked_calloc(len, sizeof (char) + 1);
     int j = 0;
@@ -61,7 +61,7 @@ char *str_rev(char *s) {
     return buf;
 }
 
-char *str_left(char *s, size_t len) {
+char *str_left(const char *s, size_t len) {
     char *buf = checked_calloc(len+1, sizeof (char));
 
     strncpy(buf, s, len);
@@ -69,7 +69,7 @@ char *str_left(char *s, size_t len) {
     return buf;
 }
 
-char *str_right(char *s, size_t len) {
+char *str_right(const char *s, size_t len) {
     char *buf = checked_calloc(len+1, sizeof (char));
 
     size_t s_len = strlen(s);
@@ -82,7 +82,7 @@ char *str_right(char *s, size_t len) {
     return buf;
 }
 
-char *str_mid(char *s, size_t len, size_t offset) {
+char *str_mid(const char *s, size_t len, size_t offset) {
     char *buf = checked_calloc(len+1, sizeof (char));
 
     strncpy(buf, s+offset, len);
