@@ -52,7 +52,7 @@ char *str_caps(char *s) {
 
 char *str_rev(const char *s) {
     size_t len = strlen(s);
-    char *buf = checked_calloc(len, sizeof (char) + 1);
+    char *buf = checked_calloc(len + 1, sizeof (char));
     int j = 0;
 
     for(size_t i = len; i > 0; i--)
