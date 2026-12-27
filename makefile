@@ -3,8 +3,8 @@ FILES = src/mem.c
 FLAGS = -Wall -Wextra -pedantic -fPIC $(DEBUG_FLAGS) $(OPTIMIZATION_FLAGS)
 DEBUG_FLAGS = -g -DGCL_DEBUG -fanalyzer -Wshadow -Wconversion -Wdouble-promotion -Wundef -fsanitize=address,undefined
 OPTIMIZATION_FLAGS = 
-OBJECTS = mem linked_list tree_set tree_map string
-OBJECTFILES = obj/mem.o obj/linked_list.o obj/tree_set.o obj/tree_map.o obj/string.o
+OBJECTS = mem linked_list tree_set tree_map string obj/debug.o
+OBJECTFILES = obj/mem.o obj/linked_list.o obj/tree_set.o obj/tree_map.o obj/string.o obj/debug.o
 
 
 release export_all_libs shared_lib static_lib: DEBUG_FLAGS = 
@@ -53,3 +53,6 @@ test_mem: mem
 
 string:
 	gcc -c src/string.c -I $(INCLUDES) -o obj/string.o $(FLAGS)
+
+obj/debug.o:
+	gcc -c src/debug.c -I $(INCLUDES) -o obj/debug.o $(FLAGS)
